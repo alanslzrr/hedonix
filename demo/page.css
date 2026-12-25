@@ -1,0 +1,31 @@
+.after { margin: 0; }
+.tiles + .after { margin-top: 4px; }
+.presets { gap: 6px; margin: 0 0 18px; }
+.presets button { padding: 6px 10px; font-size: 13px; min-height: 36px; }
+.control select { width: 100%; margin-top: 4px; }
+.inline { max-width: 260px; }
+#more .control { margin: 12px 0 0; }
+.house { display: block; width: 100%; max-width: 640px; margin: 0 auto; height: auto; }
+.house text { fill: var(--ink); font-size: 13px; font-variant-numeric: tabular-nums; }
+.house .shape { stroke: var(--ink-2); stroke-width: 1.25; stroke-linejoin: round; transition: fill .2s; }
+.house .absent { stroke-dasharray: 5 4; }
+.house .guide { stroke: var(--ink-2); stroke-width: 1; fill: none; }
+.house [data-part] { cursor: default; }
+.house .on .shape { stroke: var(--ink); stroke-width: 2.25; }
+.house .on text { font-weight: 600; }
+.sales { max-height: none; }
+.sales td, .sales th { white-space: nowrap; }
+.effects { font-size: 14px; }
+.effects > div { display: grid; grid-template-columns: 148px minmax(0, 1fr) 54px; gap: 10px; align-items: center; padding: 5px 6px; margin: 0 -6px; border-radius: 6px; }
+.effects > div.on { background: var(--grid); }
+.effects .track { position: relative; height: 14px; }
+.effects .track::before { content: ""; position: absolute; left: var(--zero); top: -5px; bottom: -5px; width: 1px; background: var(--muted); }
+.effects i { position: absolute; top: 0; height: 14px; min-width: 1px; }
+.effects .up { left: var(--zero); border-radius: 0 4px 4px 0; background: var(--s1); }
+.effects .down { right: calc(100% - var(--zero)); border-radius: 4px 0 0 4px; background: var(--s2); }
+.effects b { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+@media (max-width: 480px) {
+  .house text { font-size: 16px; }
+  .effects > div { grid-template-columns: 124px minmax(0, 1fr) 48px; gap: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { .house .shape { transition: none; } }

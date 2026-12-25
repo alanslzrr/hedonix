@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hedonix | Live estimate</title>
+<meta name="description" content="Describe a home and see its estimated price and what each part of the home adds or takes away. The model runs in the browser.">
+<meta property="og:title" content="Hedonix | Live estimate">
+<meta property="og:description" content="Describe a home and see its estimated price and what each part of the home adds or takes away.">
+<meta property="og:image" content="https://alanslzrr.github.io/hedonix/preview.png">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="Project">
+  <a href="https://github.com/alanslzrr/hedonix">Repository</a>
+  <a href="https://alansalazar.com/projects/hedonix/1">Presentation</a>
+  <a href="https://alansalazar.com">alansalazar.com</a>
+</nav>
+
+<header>
+  <h1>What makes this home worth its price?</h1>
+  <p class="lede">An estimate is more useful when it says where it comes from. Change the home and see how much each part raises or lowers its price, compared with a typical home of Ames, Iowa.</p>
+</header>
+
+<main>
+<section class="panel" aria-labelledby="home">
+  <h2 id="home">Describe the home</h2>
+  <p class="note">Blue parts raise the price and orange parts lower it. A stronger color means a larger effect.</p>
+  <div class="side">
+    <form id="form" onsubmit="return false">
+      <div class="row presets" role="group" aria-label="Examples">
+        <button type="button" data-example="small">Small and old</button>
+        <button type="button" data-example="family">Family home</button>
+        <button type="button" data-example="large">Large and new</button>
+      </div>
+      <label class="control"><span>Living area <output for="GrLivArea"></output></span><input type="range" id="GrLivArea" min="600" max="3200" step="20"></label>
+      <label class="control"><span>Overall quality <output for="OverallQual"></output></span><input type="range" id="OverallQual" min="1" max="10" step="1"></label>
+      <label class="control"><span>Year built <output for="YearBuilt"></output></span><input type="range" id="YearBuilt" min="1880" max="2010" step="1"></label>
+      <label class="control"><span>Cars in the garage <output for="GarageCars"></output></span><input type="range" id="GarageCars" min="0" max="4" step="1"></label>
+      <label class="control"><span>Full bathrooms <output for="FullBath"></output></span><input type="range" id="FullBath" min="0" max="3" step="1"></label>
+      <label class="control"><span>Neighborhood</span><select id="Neighborhood"></select></label>
+      <details id="more"><summary>More details</summary><div id="optional"></div></details>
+    </form>
+    <div>
+      <dl class="tiles" id="tiles" aria-live="polite"></dl>
+      <div id="house"></div>
+    </div>
+  </div>
+</section>
+
+<div class="split">
+<section class="panel" aria-labelledby="parts">
+  <h2 id="parts">What moves the price</h2>
+  <p class="note" id="parts-note"></p>
+  <div class="effects" id="effects"></div>
+  <details id="features"><summary>Show the individual features</summary><div class="scroll"><table id="features-table"></table></div></details>
+</section>
+
+<section class="panel" aria-labelledby="change">
+  <h2 id="change">If only one thing changes</h2>
+  <p class="note">The other values of the form stay the same. The fields that the form does not ask for are completed again at each point, so the line has jumps.</p>
+  <label class="control inline"><span>Change</span><select id="field"></select></label>
+  <div id="curve"></div>
+</section>
+</div>
+
+<section class="panel" aria-labelledby="similar">
+  <h2 id="similar">The most similar sales</h2>
+  <p class="note">The model needs 79 fields and the form asks for a few. The rest take the median, or the most frequent value, of these five homes.</p>
+  <div class="scroll sales" tabindex="0" role="region" aria-labelledby="similar"><table id="sales"></table></div>
+  <details><summary>Show the completed fields</summary><div class="scroll"><table id="completed"></table></div></details>
+</section>
+
+<section class="panel" aria-labelledby="error">
+  <h2 id="error">How far off it usually is</h2>
+  <p class="note">Median error on 292 sales that were not used for training. Half of the estimates are closer than this.</p>
+  <dl class="tiles" id="error-tiles"></dl>
+  <p class="note after">Homes that sold for less than $100,000 are overestimated by about 14%. The data only covers Ames from 2006 to 2010, so the result is not an appraisal of a current home.</p>
+</section>
+
+<section class="panel" aria-labelledby="how">
+  <h2 id="how">How it works</h2>
+  <p class="note after">The page runs the same model as the application, an XGBoost regression, and nothing leaves the browser. The effects are exact SHAP values: starting from the typical home, an average of 50 homes of the dataset, and applying the effect of every part gives the estimate. They describe how the model decides, not the cause of a price. In the complete application, the home can also be described in plain language and a language model fills in the form.</p>
+</section>
+</main>
+<footer>Alan Salazar. Data: Ames Housing, compiled by Dean De Cock (<a href="https://jse.amstat.org/v19n3/decock.pdf">Journal of Statistics Education, 2011</a>).</footer>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
