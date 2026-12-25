@@ -1,0 +1,164 @@
+{
+  "neighbor_comparison": {
+    "rows": "training split, 5-fold cross-validation",
+    "metric": "rmse_log",
+    "scenarios": {
+      "description": {
+        "5": 0.12565217457951405,
+        "15": 0.12680179478435144
+      },
+      "essential": {
+        "5": 0.16228094710558938,
+        "15": 0.16422736574068725
+      }
+    }
+  },
+  "holdout": {
+    "ridge": {
+      "n_neighbors": 5,
+      "n_test": 292,
+      "complete_rows": {
+        "rmse_log": 0.12607789638803324,
+        "mae_dollars": 13026.203302415248,
+        "median_ape": 0.053927607238307224,
+        "median_signed_error": 0.0029619573718110415
+      },
+      "scenarios": {
+        "description": {
+          "provided_fields": [
+            "HouseStyle",
+            "Neighborhood",
+            "YearBuilt",
+            "YearRemodAdd",
+            "BedroomAbvGr",
+            "FullBath",
+            "HalfBath",
+            "TotRmsAbvGrd",
+            "GrLivArea",
+            "LotArea",
+            "CentralAir",
+            "Fireplaces",
+            "OverallQual",
+            "OverallCond",
+            "GarageType",
+            "GarageCars",
+            "GarageArea",
+            "TotalBsmtSF",
+            "BsmtExposure",
+            "BsmtFinType1",
+            "WoodDeckSF",
+            "OpenPorchSF",
+            "ScreenPorch"
+          ],
+          "omitted": {
+            "rmse_log": 1.436749681583926,
+            "mae_dollars": 134875.8044783828,
+            "median_ape": 0.7585459757021691,
+            "median_signed_error": -0.7585459757021691
+          },
+          "completed": {
+            "rmse_log": 0.145300282959177,
+            "mae_dollars": 14774.192210282245,
+            "median_ape": 0.06085792834998491,
+            "median_signed_error": -0.00639804164508595
+          }
+        },
+        "essential": {
+          "provided_fields": [
+            "GrLivArea",
+            "OverallQual",
+            "YearBuilt",
+            "Neighborhood",
+            "GarageCars",
+            "FullBath"
+          ],
+          "omitted": {
+            "rmse_log": 2.5288105653214163,
+            "mae_dollars": 162555.46734580744,
+            "median_ape": 0.9205247421619782,
+            "median_signed_error": -0.9205247421619781
+          },
+          "completed": {
+            "rmse_log": 0.18030721265596392,
+            "mae_dollars": 19937.775891066463,
+            "median_ape": 0.09065084345173122,
+            "median_signed_error": -0.013411960586031946
+          }
+        }
+      }
+    },
+    "xgboost": {
+      "n_neighbors": 5,
+      "n_test": 292,
+      "complete_rows": {
+        "rmse_log": 0.1246362154831292,
+        "mae_dollars": 12686.157199807363,
+        "median_ape": 0.05688646608777394,
+        "median_signed_error": 0.001209980867346916
+      },
+      "scenarios": {
+        "description": {
+          "provided_fields": [
+            "HouseStyle",
+            "Neighborhood",
+            "YearBuilt",
+            "YearRemodAdd",
+            "BedroomAbvGr",
+            "FullBath",
+            "HalfBath",
+            "TotRmsAbvGrd",
+            "GrLivArea",
+            "LotArea",
+            "CentralAir",
+            "Fireplaces",
+            "OverallQual",
+            "OverallCond",
+            "GarageType",
+            "GarageCars",
+            "GarageArea",
+            "TotalBsmtSF",
+            "BsmtExposure",
+            "BsmtFinType1",
+            "WoodDeckSF",
+            "OpenPorchSF",
+            "ScreenPorch"
+          ],
+          "omitted": {
+            "rmse_log": 0.39173872362128637,
+            "mae_dollars": 57870.10894691781,
+            "median_ape": 0.30478529328223375,
+            "median_signed_error": -0.29995573784722224
+          },
+          "completed": {
+            "rmse_log": 0.14272531666236482,
+            "mae_dollars": 15162.452563142124,
+            "median_ape": 0.06129021719208211,
+            "median_signed_error": -0.004430769569086834
+          }
+        },
+        "essential": {
+          "provided_fields": [
+            "GrLivArea",
+            "OverallQual",
+            "YearBuilt",
+            "Neighborhood",
+            "GarageCars",
+            "FullBath"
+          ],
+          "omitted": {
+            "rmse_log": 0.5007145088038117,
+            "mae_dollars": 69760.81809182363,
+            "median_ape": 0.3638739801510652,
+            "median_signed_error": -0.35583859008579793
+          },
+          "completed": {
+            "rmse_log": 0.17585990356140982,
+            "mae_dollars": 19805.850519049658,
+            "median_ape": 0.07856205788368884,
+            "median_signed_error": -0.011109494813550391
+          }
+        }
+      }
+    }
+  }
+}
