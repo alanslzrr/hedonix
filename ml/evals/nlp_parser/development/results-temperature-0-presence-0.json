@@ -1,0 +1,125 @@
+{
+  "model": "qwen3.5:9b",
+  "examples_path": "ml/evals/nlp_parser/development_examples.jsonl",
+  "first_answer_utc": "2026-12-25T00:26:00Z",
+  "last_answer_utc": "2026-12-25T00:28:02Z",
+  "failed_requests": 0,
+  "examples": 10,
+  "returned_fields": 99,
+  "stated": {
+    "expected": 107,
+    "returned": 85,
+    "exact": 83,
+    "recall": 0.7757009345794392,
+    "accuracy": 0.9764705882352941,
+    "implied": {
+      "expected": 10,
+      "returned": 0,
+      "exact": 0,
+      "recall": 0.0,
+      "accuracy": null
+    }
+  },
+  "unstated": {
+    "returned": 13,
+    "by_field": {
+      "MSZoning": 2,
+      "Street": 2,
+      "Alley": 1,
+      "BldgType": 1,
+      "Condition1": 1,
+      "Condition2": 1,
+      "Functional": 1,
+      "GarageFinish": 1,
+      "Utilities": 1,
+      "Exterior1st": 1,
+      "MasVnrType": 1
+    }
+  },
+  "not_scored": {
+    "returned": 1
+  },
+  "omitted_by_field": {
+    "1stFlrSF": {
+      "omitted": 2,
+      "expected": 2
+    },
+    "2ndFlrSF": {
+      "omitted": 2,
+      "expected": 2
+    },
+    "FullBath": {
+      "omitted": 2,
+      "expected": 8
+    },
+    "GrLivArea": {
+      "omitted": 2,
+      "expected": 9
+    },
+    "FireplaceQu": {
+      "omitted": 1,
+      "expected": 2
+    },
+    "MasVnrType": {
+      "omitted": 1,
+      "expected": 1
+    },
+    "BedroomAbvGr": {
+      "omitted": 1,
+      "expected": 9
+    },
+    "GarageArea": {
+      "omitted": 1,
+      "expected": 2
+    },
+    "GarageCars": {
+      "omitted": 1,
+      "expected": 6
+    },
+    "GarageCond": {
+      "omitted": 1,
+      "expected": 1
+    },
+    "GarageFinish": {
+      "omitted": 1,
+      "expected": 2
+    },
+    "GarageQual": {
+      "omitted": 1,
+      "expected": 1
+    },
+    "MSSubClass": {
+      "omitted": 1,
+      "expected": 1
+    },
+    "BldgType": {
+      "omitted": 1,
+      "expected": 2
+    },
+    "Fireplaces": {
+      "omitted": 1,
+      "expected": 3
+    },
+    "HalfBath": {
+      "omitted": 1,
+      "expected": 3
+    },
+    "SaleCondition": {
+      "omitted": 1,
+      "expected": 1
+    },
+    "TotalBsmtSF": {
+      "omitted": 1,
+      "expected": 2
+    }
+  },
+  "wrong_by_field": {
+    "HouseStyle": 1,
+    "Neighborhood": 1
+  },
+  "latency_seconds": {
+    "median": 13.04,
+    "p95": 17.21,
+    "max": 17.43
+  }
+}

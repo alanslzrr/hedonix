@@ -1,0 +1,142 @@
+{
+  "model": "qwen3.5:9b",
+  "examples_path": "ml/evals/nlp_parser/development_examples.jsonl",
+  "first_answer_utc": "2026-12-25T00:23:55Z",
+  "last_answer_utc": "2026-12-25T00:25:44Z",
+  "failed_requests": 1,
+  "examples": 10,
+  "returned_fields": 83,
+  "stated": {
+    "expected": 107,
+    "returned": 78,
+    "exact": 76,
+    "recall": 0.7102803738317757,
+    "accuracy": 0.9743589743589743,
+    "implied": {
+      "expected": 10,
+      "returned": 0,
+      "exact": 0,
+      "recall": 0.0,
+      "accuracy": null
+    }
+  },
+  "unstated": {
+    "returned": 4,
+    "by_field": {
+      "Exterior1st": 1,
+      "MSZoning": 1,
+      "MasVnrType": 1,
+      "Street": 1
+    }
+  },
+  "not_scored": {
+    "returned": 1
+  },
+  "omitted_by_field": {
+    "Fireplaces": {
+      "omitted": 2,
+      "expected": 3
+    },
+    "FullBath": {
+      "omitted": 2,
+      "expected": 8
+    },
+    "HalfBath": {
+      "omitted": 2,
+      "expected": 3
+    },
+    "1stFlrSF": {
+      "omitted": 2,
+      "expected": 2
+    },
+    "2ndFlrSF": {
+      "omitted": 2,
+      "expected": 2
+    },
+    "BedroomAbvGr": {
+      "omitted": 1,
+      "expected": 9
+    },
+    "CentralAir": {
+      "omitted": 1,
+      "expected": 2
+    },
+    "GarageCars": {
+      "omitted": 1,
+      "expected": 6
+    },
+    "GarageType": {
+      "omitted": 1,
+      "expected": 5
+    },
+    "GrLivArea": {
+      "omitted": 1,
+      "expected": 9
+    },
+    "HouseStyle": {
+      "omitted": 1,
+      "expected": 7
+    },
+    "KitchenQual": {
+      "omitted": 1,
+      "expected": 1
+    },
+    "Neighborhood": {
+      "omitted": 1,
+      "expected": 9
+    },
+    "TotalBsmtSF": {
+      "omitted": 1,
+      "expected": 2
+    },
+    "YearBuilt": {
+      "omitted": 1,
+      "expected": 9
+    },
+    "FireplaceQu": {
+      "omitted": 1,
+      "expected": 2
+    },
+    "MasVnrType": {
+      "omitted": 1,
+      "expected": 1
+    },
+    "GarageArea": {
+      "omitted": 1,
+      "expected": 2
+    },
+    "GarageCond": {
+      "omitted": 1,
+      "expected": 1
+    },
+    "GarageFinish": {
+      "omitted": 1,
+      "expected": 2
+    },
+    "GarageQual": {
+      "omitted": 1,
+      "expected": 1
+    },
+    "MSSubClass": {
+      "omitted": 1,
+      "expected": 1
+    },
+    "BldgType": {
+      "omitted": 1,
+      "expected": 2
+    },
+    "SaleCondition": {
+      "omitted": 1,
+      "expected": 1
+    }
+  },
+  "wrong_by_field": {
+    "HouseStyle": 1,
+    "Neighborhood": 1
+  },
+  "latency_seconds": {
+    "median": 11.96,
+    "p95": 13.7,
+    "max": 14.03
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "model": "qwen3.5:9b",
+  "examples_path": "ml/evals/nlp_parser/development_examples.jsonl",
+  "first_answer_utc": "2026-12-25T00:20:58Z",
+  "last_answer_utc": "2026-12-25T00:23:31Z",
+  "failed_requests": 0,
+  "examples": 10,
+  "returned_fields": 99,
+  "stated": {
+    "expected": 107,
+    "returned": 89,
+    "exact": 83,
+    "recall": 0.7757009345794392,
+    "accuracy": 0.9325842696629213,
+    "implied": {
+      "expected": 10,
+      "returned": 1,
+      "exact": 0,
+      "recall": 0.0,
+      "accuracy": 0.0
+    }
+  },
+  "unstated": {
+    "returned": 9,
+    "by_field": {
+      "Functional": 3,
+      "BldgType": 2,
+      "GarageFinish": 1,
+      "YrSold": 1,
+      "Exterior1st": 1,
+      "Street": 1
+    }
+  },
+  "not_scored": {
+    "returned": 1
+  },
+  "omitted_by_field": {
+    "1stFlrSF": {
+      "omitted": 2,
+      "expected": 2
+    },
+    "2ndFlrSF": {
+      "omitted": 2,
+      "expected": 2
+    },
+    "FireplaceQu": {
+      "omitted": 1,
+      "expected": 2
+    },
+    "HouseStyle": {
+      "omitted": 1,
+      "expected": 7
+    },
+    "LotFrontage": {
+      "omitted": 1,
+      "expected": 1
+    },
+    "MasVnrType": {
+      "omitted": 1,
+      "expected": 1
+    },
+    "GarageArea": {
+      "omitted": 1,
+      "expected": 2
+    },
+    "GarageCars": {
+      "omitted": 1,
+      "expected": 6
+    },
+    "GarageCond": {
+      "omitted": 1,
+      "expected": 1
+    },
+    "GarageFinish": {
+      "omitted": 1,
+      "expected": 2
+    },
+    "GarageQual": {
+      "omitted": 1,
+      "expected": 1
+    },
+    "Neighborhood": {
+      "omitted": 1,
+      "expected": 9
+    },
+    "Fireplaces": {
+      "omitted": 1,
+      "expected": 3
+    },
+    "HalfBath": {
+      "omitted": 1,
+      "expected": 3
+    },
+    "GrLivArea": {
+      "omitted": 1,
+      "expected": 9
+    },
+    "SaleCondition": {
+      "omitted": 1,
+      "expected": 1
+    }
+  },
+  "wrong_by_field": {
+    "HouseStyle": 2,
+    "MSSubClass": 1,
+    "BldgType": 1,
+    "FullBath": 1,
+    "Neighborhood": 1
+  },
+  "latency_seconds": {
+    "median": 14.93,
+    "p95": 27.3,
+    "max": 28.05
+  }
+}

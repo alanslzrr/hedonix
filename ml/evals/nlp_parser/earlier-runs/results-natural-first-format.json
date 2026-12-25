@@ -1,0 +1,33 @@
+{
+  "model": "qwen3.5:9b",
+  "examples_path": "ml/evals/nlp_parser/natural_examples.jsonl",
+  "ran_at_utc": "2026-12-24T19:38:00Z",
+  "examples": 30,
+  "attempted_fields": 172,
+  "correct_fields": 145,
+  "exact_fields": 140,
+  "unexpected_fields": 22,
+  "source_fields_present": 267,
+  "accuracy": 0.8430232558139535,
+  "exact_accuracy": 0.813953488372093,
+  "coverage": 0.5617977528089888,
+  "exact_recall": 0.5243445692883895,
+  "failed_requests": 4,
+  "wrong_values_by_field": {
+    "Neighborhood": 1,
+    "Exterior1st": 1,
+    "KitchenQual": 1,
+    "Foundation": 1,
+    "FullBath": 1,
+    "OverallQual": 1,
+    "OverallCond": 1,
+    "HalfBath": 1,
+    "GarageCars": 1,
+    "GarageFinish": 1
+  },
+  "latency_seconds": {
+    "median": 8.46,
+    "p95": 15.36,
+    "max": 18.47
+  }
+}
