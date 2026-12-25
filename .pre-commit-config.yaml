@@ -1,0 +1,82 @@
+# Install once per clone:
+#   uv run pre-commit install --install-hooks --hook-type pre-commit --hook-type commit-msg
+#
+# Run on the whole repository:
+#   uv run pre-commit run --all-files
+
+default_language_version:
+  python: python3.14
+
+repos:
+  # --- Hygiene --------------------------------------------------------------
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: check-added-large-files
+        # The model artifact (1.7 MB) is committed on purpose.
+        args: ["--maxkb=10000"]
+      - id: check-merge-conflict
+      - id: check-case-conflict
+      - id: check-symlinks
+      - id: check-toml
+      - id: check-yaml
+        args: ["--unsafe"]  # allow custom tags in compose / gh actions
+      - id: check-json
+      - id: end-of-file-fixer
+        # Written by drizzle-kit, which stores a hash of each migration.
+        exclude: ^apps/web/drizzle/
+      - id: trailing-whitespace
+        exclude: \.(md|patch)$|^data/external/
+      - id: mixed-line-ending
+        args: ["--fix=lf"]
+
+  # --- Secrets scanning ------------------------------------------------------
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.21.2
+    hooks:
+      - id: gitleaks
+
+  # --- Python: lint + format + types ----------------------------------------
+  # Use the uv-managed environment so hooks run the same versions as CI/local
+  # commands and can import workspace packages + runtime dependencies.
+  - repo: local
+    hooks:
+      - id: ruff
+        name: ruff
+        entry: uv run ruff check --fix --exit-non-zero-on-fix
+        language: system
+        types_or: [python, pyi]
+      - id: ruff-format
+        name: ruff-format
+        entry: uv run ruff format
+        language: system
+        types_or: [python, pyi]
+      - id: mypy
+        name: mypy
+        entry: uv run mypy
+        language: system
+        files: ^(ml/src|apps/api/src)/
+        pass_filenames: false
+
+  # --- Notebooks: strip outputs so diffs stay reviewable --------------------
+  - repo: https://github.com/kynan/nbstripout
+    rev: 0.8.1
+    hooks:
+      - id: nbstripout
+
+  # --- Conventional commit messages -----------------------------------------
+  - repo: https://github.com/compilerla/conventional-pre-commit
+    rev: v3.6.0
+    hooks:
+      - id: conventional-pre-commit
+        stages: [commit-msg]
+        args:
+          - feat
+          - fix
+          - refactor
+          - perf
+          - test
+          - build
+          - ci
+          - docs
+          - chore

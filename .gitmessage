@@ -1,0 +1,7 @@
+# type(scope): description
+#
+# Types: feat, fix, refactor, perf, test, build, ci, docs, chore
+#
+# - Name the behaviour or component that changes, in the imperative mood.
+# - Leave out the final period.
+# - Explain in the body why the change is needed, if it is not evident.
