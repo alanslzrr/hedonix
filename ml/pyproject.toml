@@ -1,0 +1,36 @@
+# Installable Python package `hedonix-ml`.
+#
+# Holds everything that runs offline (training, feature engineering,
+# evaluation) plus the schema and the explainer that the inference service in
+# apps/api/ imports. Training and serving therefore share the same classes.
+
+[project]
+name = "hedonix-ml"
+version = "0.1.0"
+description = "Training pipeline, feature engineering, and evaluation for Hedonix."
+readme = "README.md"
+requires-python = ">=3.14"
+license = "Apache-2.0"
+authors = [{ name = "Alan Salazar" }]
+
+dependencies = [
+    # Core scientific stack
+    "numpy>=2.1.0",
+    "pandas>=2.2.0",
+    "scikit-learn>=1.8.0",
+    "xgboost>=3.2.0",
+    # Explainability
+    "shap>=0.51.0",
+    # Serialization of the whole sklearn pipeline
+    "joblib>=1.5.0",
+    # Typed settings / constants
+    "pydantic>=2.13.0",
+    "pydantic-settings>=2.6.0",
+]
+
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hedonix_ml"]
