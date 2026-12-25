@@ -1,0 +1,210 @@
+# Workspace root of the Hedonix monorepo.
+#
+#   ./            dev tooling and workspace root (this file)
+#   ./ml/         installable package `hedonix-ml` (training, evaluation, SHAP)
+#   ./apps/api/   installable package `hedonix-api` (inference service)
+#   ./apps/web/   Next.js application, managed by pnpm
+#
+# Runtime dependencies live in each member's pyproject.toml.
+
+[project]
+name = "hedonix"
+version = "0.1.0"
+description = "House price estimation from structured fields or a text description, with SHAP explanations."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE.txt"]
+requires-python = ">=3.14"
+authors = [{ name = "Alan Salazar" }]
+# The root depends on its workspace members so `uv sync` installs them
+# editable. `[tool.uv.sources]` below redirects these names to the local
+# paths instead of PyPI. Tooling (ruff, mypy, pytest, …) lives in
+# `[dependency-groups]`, NOT here — it should not leak into runtime images.
+dependencies = [
+    "hedonix-ml",
+    "hedonix-api",
+]
+
+[dependency-groups]
+# Tooling used across the monorepo. Installed via `uv sync --all-groups`
+# or simply `uv sync` (uv installs dev groups by default).
+dev = [
+    # Lint + format
+    "ruff>=0.8.4",
+    # Types
+    "mypy>=1.14.1",
+    # Tests
+    "pytest>=8.3.4",
+    "pytest-cov>=6.0.0",
+    "pytest-xdist>=3.6.1",
+    "hypothesis>=6.122.0",
+    # FastAPI's TestClient is built on httpx (not requests since 0.103).
+    "httpx>=0.28.0",
+    # Pre-commit orchestration
+    "pre-commit>=4.0.1",
+    # Notebook stack. ipykernel + pip make the venv usable as a Jupyter
+    # kernel from PyCharm / VSCode / JupyterLab (uv strips pip from the
+    # venv by default; IDEs need it for package management). jupyterlab
+    # gives a working `jupyter lab` if you don't want to use an IDE.
+    "ipykernel>=6.29.0",
+    "jupyterlab>=4.2.0",
+    "pip>=24.0",
+    # Notebook authoring tooling.
+    "jupytext>=1.16.4",
+    "nbstripout>=0.8.1",
+]
+
+ml-tooling = [
+    # Experiment tracking. Pinned at root so `uv run mlflow ui` works from anywhere.
+    "mlflow>=2.19.0",
+    # Figures for the EDA notebook and the model report. Kept out of
+    # `hedonix-ml` so the API image does not install them.
+    "matplotlib>=3.9.0",
+    "seaborn>=0.13.2",
+    "missingno>=0.5.2",
+]
+
+[tool.uv]
+package = false
+# XGBoost requires this library on Linux for training across several GPUs. It adds
+# 385 MB to the API image and is not loaded on CPU.
+override-dependencies = ["nvidia-nccl-cu12 ; sys_platform == 'never'"]
+
+[tool.uv.workspace]
+members = ["ml", "apps/api"]
+
+[tool.uv.sources]
+hedonix-ml = { workspace = true }
+hedonix-api = { workspace = true }
+
+# -----------------------------------------------------------------------------
+# Ruff — linter + formatter. One tool, consistent across the monorepo.
+# -----------------------------------------------------------------------------
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+extend-exclude = [
+    "ml/notebooks/**/*.ipynb",  # handled by jupytext/nbstripout
+    "data",
+    "models",
+    "mlruns",
+    ".venv",
+]
+
+[tool.ruff.lint]
+# Curated rule set: correctness + style + common bug classes. We avoid the
+# "enable everything" approach because false-positive noise erodes the
+# signal. New rule families are added via a `chore(ci)` PR.
+select = [
+    "E", "W",      # pycodestyle
+    "F",           # pyflakes
+    "I",           # isort
+    "B",           # bugbear
+    "C4",          # comprehensions
+    "UP",          # pyupgrade
+    "N",           # naming
+    "S",           # bandit (security)
+    "SIM",         # simplify
+    "PTH",         # use pathlib
+    "RUF",         # ruff-specific
+    "ANN",         # annotations
+    "D",           # pydocstyle
+]
+ignore = [
+    "D100", "D101", "D102", "D103", "D104", "D105", "D107",  # enforce docstrings only on public APIs
+    "ANN401",  # allow `Any` where genuinely needed (typed DataFrames)
+    "S101",    # `assert` is fine in tests
+]
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = ["S", "D", "ANN", "N803", "N806"]
+"ml/src/hedonix_ml/**/*.py" = ["N803", "N806"]
+"ml/notebooks/**/*.py" = ["D", "ANN", "E501", "S"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.format]
+docstring-code-format = true
+
+# -----------------------------------------------------------------------------
+# Mypy — types. Strict on our code; permissive on third-party.
+# -----------------------------------------------------------------------------
+[tool.mypy]
+python_version = "3.14"
+strict = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+warn_return_any = true
+no_implicit_reexport = true
+disallow_untyped_decorators = true
+plugins = ["pydantic.mypy"]
+files = ["ml/src", "apps/api/src"]
+exclude = [
+    '^ml/notebooks/',
+    '^apps/web/',
+    '^\.venv/',
+]
+
+[[tool.mypy.overrides]]
+module = [
+    "joblib",
+    "pandas",
+    "pandas.*",
+    "xgboost.*",
+    "shap.*",
+    "mlflow.*",
+    "sklearn.*",
+]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = [
+    "hedonix_ml.features.derived",
+    "hedonix_ml.features.imputation",
+    "hedonix_ml.features.target_encoding",
+]
+disallow_subclassing_any = false
+
+# -----------------------------------------------------------------------------
+# Pytest — discovery, coverage, markers.
+# -----------------------------------------------------------------------------
+[tool.pytest.ini_options]
+minversion = "8.0"
+addopts = [
+    "-ra",
+    "--strict-markers",
+    "--strict-config",
+    "--cov=ml/src",
+    "--cov=apps/api/src",
+    "--cov-report=term-missing",
+    "--import-mode=importlib",
+]
+testpaths = ["ml/tests", "apps/api/tests"]
+pythonpath = ["apps/api/src"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+markers = [
+    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+    "integration: tests that use the committed dataset or model artifact",
+    "model: tests that require the trained model artifact",
+]
+filterwarnings = [
+    "error",
+    "ignore::DeprecationWarning:pkg_resources.*",
+]
+
+[tool.coverage.run]
+branch = true
+source = ["ml/src", "apps/api/src"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false
+exclude_lines = [
+    "pragma: no cover",
+    "raise NotImplementedError",
+    "if TYPE_CHECKING:",
+    "if __name__ == .__main__.:",
+]
