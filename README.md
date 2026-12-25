@@ -2,6 +2,8 @@
 
 **Explainable house price estimates from a description in plain language.**
 
+[Project presentation](https://alansalazar.com/projects/hedonix/1)
+
 Hedonix comes from the need to understand why a home is worth a given price, instead of
 receiving only a number. The name refers to
 [hedonic pricing](https://en.wikipedia.org/wiki/Hedonic_regression), the economic method that
