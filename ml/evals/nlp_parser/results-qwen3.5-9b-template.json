@@ -1,0 +1,164 @@
+{
+  "model": "qwen3.5:9b",
+  "examples_path": "ml/evals/nlp_parser/examples.jsonl",
+  "first_answer_utc": "2026-12-25T01:22:31Z",
+  "last_answer_utc": "2026-12-25T02:32:46Z",
+  "failed_requests": 1,
+  "examples": 120,
+  "returned_fields": 3008,
+  "stated": {
+    "expected": 2760,
+    "returned": 2495,
+    "exact": 2480,
+    "recall": 0.8985507246376812,
+    "accuracy": 0.9939879759519038
+  },
+  "unstated": {
+    "returned": 513,
+    "by_field": {
+      "BsmtFinSF1": 79,
+      "ExterCond": 52,
+      "ExterQual": 52,
+      "Functional": 41,
+      "MSZoning": 35,
+      "BsmtCond": 28,
+      "BldgType": 27,
+      "BsmtQual": 27,
+      "Condition1": 13,
+      "Condition2": 13,
+      "GarageFinish": 13,
+      "Alley": 12,
+      "Street": 10,
+      "Utilities": 10,
+      "BsmtUnfSF": 10,
+      "BsmtFinType2": 9,
+      "BsmtFullBath": 7,
+      "BsmtFinSF2": 6,
+      "BsmtHalfBath": 6,
+      "LowQualFinSF": 6,
+      "MasVnrArea": 6,
+      "MiscVal": 6,
+      "MasVnrType": 6,
+      "SaleCondition": 6,
+      "SaleType": 6,
+      "FireplaceQu": 5,
+      "Fence": 4,
+      "MiscFeature": 4,
+      "PoolQC": 4,
+      "1stFlrSF": 2,
+      "YrSold": 2,
+      "GarageCond": 2,
+      "GarageQual": 2,
+      "LandContour": 1,
+      "LotConfig": 1
+    },
+    "equal_to_dataset_row": 329
+  },
+  "not_scored": {
+    "returned": 0
+  },
+  "omitted_by_field": {
+    "OverallCond": {
+      "omitted": 100,
+      "expected": 120
+    },
+    "OverallQual": {
+      "omitted": 100,
+      "expected": 120
+    },
+    "CentralAir": {
+      "omitted": 15,
+      "expected": 120
+    },
+    "GarageType": {
+      "omitted": 8,
+      "expected": 120
+    },
+    "GarageArea": {
+      "omitted": 7,
+      "expected": 120
+    },
+    "GarageCars": {
+      "omitted": 7,
+      "expected": 120
+    },
+    "TotalBsmtSF": {
+      "omitted": 6,
+      "expected": 120
+    },
+    "BsmtExposure": {
+      "omitted": 3,
+      "expected": 120
+    },
+    "BsmtFinType1": {
+      "omitted": 3,
+      "expected": 120
+    },
+    "ScreenPorch": {
+      "omitted": 3,
+      "expected": 120
+    },
+    "BedroomAbvGr": {
+      "omitted": 1,
+      "expected": 120
+    },
+    "Fireplaces": {
+      "omitted": 1,
+      "expected": 120
+    },
+    "FullBath": {
+      "omitted": 1,
+      "expected": 120
+    },
+    "GrLivArea": {
+      "omitted": 1,
+      "expected": 120
+    },
+    "HalfBath": {
+      "omitted": 1,
+      "expected": 120
+    },
+    "HouseStyle": {
+      "omitted": 1,
+      "expected": 120
+    },
+    "LotArea": {
+      "omitted": 1,
+      "expected": 120
+    },
+    "Neighborhood": {
+      "omitted": 1,
+      "expected": 120
+    },
+    "OpenPorchSF": {
+      "omitted": 1,
+      "expected": 120
+    },
+    "TotRmsAbvGrd": {
+      "omitted": 1,
+      "expected": 120
+    },
+    "WoodDeckSF": {
+      "omitted": 1,
+      "expected": 120
+    },
+    "YearBuilt": {
+      "omitted": 1,
+      "expected": 120
+    },
+    "YearRemodAdd": {
+      "omitted": 1,
+      "expected": 120
+    }
+  },
+  "wrong_by_field": {
+    "OverallCond": 9,
+    "OverallQual": 6
+  },
+  "all_returned_within_tolerance": 0.9394946808510638,
+  "latency_seconds": {
+    "median": 12.93,
+    "p95": 16.33,
+    "max": 23.21
+  }
+}

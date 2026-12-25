@@ -1,0 +1,167 @@
+{
+  "model": "qwen3.5:9b",
+  "examples_path": "ml/evals/nlp_parser/natural_examples.jsonl",
+  "first_answer_utc": "2026-12-25T01:16:54Z",
+  "last_answer_utc": "2026-12-25T01:22:15Z",
+  "failed_requests": 0,
+  "examples": 30,
+  "returned_fields": 274,
+  "stated": {
+    "expected": 317,
+    "returned": 232,
+    "exact": 226,
+    "recall": 0.7129337539432177,
+    "accuracy": 0.9741379310344828,
+    "implied": {
+      "expected": 50,
+      "returned": 9,
+      "exact": 9,
+      "recall": 0.18,
+      "accuracy": 1.0
+    }
+  },
+  "unstated": {
+    "returned": 31,
+    "by_field": {
+      "Functional": 8,
+      "BldgType": 6,
+      "GarageFinish": 3,
+      "Street": 2,
+      "BsmtQual": 2,
+      "GarageType": 1,
+      "Exterior1st": 1,
+      "Heating": 1,
+      "Alley": 1,
+      "Condition1": 1,
+      "Condition2": 1,
+      "LandContour": 1,
+      "MasVnrType": 1,
+      "RoofMatl": 1,
+      "Utilities": 1
+    }
+  },
+  "not_scored": {
+    "returned": 11
+  },
+  "omitted_by_field": {
+    "GrLivArea": {
+      "omitted": 11,
+      "expected": 28
+    },
+    "FullBath": {
+      "omitted": 9,
+      "expected": 26
+    },
+    "1stFlrSF": {
+      "omitted": 6,
+      "expected": 7
+    },
+    "2ndFlrSF": {
+      "omitted": 6,
+      "expected": 7
+    },
+    "HalfBath": {
+      "omitted": 6,
+      "expected": 11
+    },
+    "BsmtFinSF2": {
+      "omitted": 5,
+      "expected": 5
+    },
+    "BsmtUnfSF": {
+      "omitted": 4,
+      "expected": 5
+    },
+    "Neighborhood": {
+      "omitted": 4,
+      "expected": 28
+    },
+    "GarageFinish": {
+      "omitted": 3,
+      "expected": 3
+    },
+    "BsmtFinSF1": {
+      "omitted": 3,
+      "expected": 4
+    },
+    "TotalBsmtSF": {
+      "omitted": 3,
+      "expected": 6
+    },
+    "GarageArea": {
+      "omitted": 2,
+      "expected": 5
+    },
+    "GarageCond": {
+      "omitted": 2,
+      "expected": 2
+    },
+    "GarageQual": {
+      "omitted": 2,
+      "expected": 2
+    },
+    "YearRemodAdd": {
+      "omitted": 2,
+      "expected": 4
+    },
+    "BldgType": {
+      "omitted": 2,
+      "expected": 3
+    },
+    "GarageCars": {
+      "omitted": 2,
+      "expected": 18
+    },
+    "BsmtExposure": {
+      "omitted": 2,
+      "expected": 4
+    },
+    "BsmtFullBath": {
+      "omitted": 2,
+      "expected": 3
+    },
+    "BsmtHalfBath": {
+      "omitted": 2,
+      "expected": 2
+    },
+    "HouseStyle": {
+      "omitted": 1,
+      "expected": 17
+    },
+    "MSSubClass": {
+      "omitted": 1,
+      "expected": 1
+    },
+    "SaleCondition": {
+      "omitted": 1,
+      "expected": 1
+    },
+    "BsmtFinType1": {
+      "omitted": 1,
+      "expected": 5
+    },
+    "FireplaceQu": {
+      "omitted": 1,
+      "expected": 1
+    },
+    "GarageType": {
+      "omitted": 1,
+      "expected": 10
+    },
+    "Fireplaces": {
+      "omitted": 1,
+      "expected": 6
+    }
+  },
+  "wrong_by_field": {
+    "OverallQual": 3,
+    "Neighborhood": 1,
+    "PavedDrive": 1,
+    "OverallCond": 1
+  },
+  "latency_seconds": {
+    "median": 10.06,
+    "p95": 14.59,
+    "max": 20.45
+  }
+}
