@@ -1,0 +1,46 @@
+# Installable Python package `hedonix-api`.
+#
+# Inference service for the trained pipeline. It imports `hedonix_ml`, so the
+# input schema and the preprocessing are the code that produced the artifact.
+# Only serving dependencies belong here.
+#
+# See docs/adr/0008-api-framework-fastapi.md.
+
+[project]
+name = "hedonix-api"
+version = "0.1.0"
+description = "FastAPI inference service for Hedonix."
+readme = "README.md"
+requires-python = ">=3.14"
+license = "Apache-2.0"
+authors = [{ name = "Alan Salazar" }]
+
+dependencies = [
+    # Web framework + ASGI server
+    "fastapi>=0.135.0",
+    "uvicorn[standard]>=0.44.0",
+    # Validation + typed settings
+    "pydantic>=2.13.0",
+    "pydantic-settings>=2.6.0",
+    # Structured logging
+    "structlog>=24.4.0",
+    # Workspace dependency: the ML package owns the pipeline + schema.
+    # The serialised joblib is loaded at startup; ``hedonix_ml`` is the
+    # only place where preprocessing / model code lives.
+    "hedonix-ml",
+]
+
+[project.optional-dependencies]
+test = [
+    "httpx>=0.28.0",  # FastAPI's TestClient requires httpx >= 0.23
+]
+
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/app"]
+
+[tool.uv.sources]
+hedonix-ml = { workspace = true }
