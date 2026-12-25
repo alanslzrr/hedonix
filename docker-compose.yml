@@ -1,0 +1,76 @@
+name: hedonix
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-hedonix}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-hedonix}
+      POSTGRES_DB: ${POSTGRES_DB:-hedonix}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5460}:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    restart: unless-stopped
+
+  migrate:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      target: tools
+    environment:
+      DATABASE_URL: &database-url postgresql://${POSTGRES_USER:-hedonix}:${POSTGRES_PASSWORD:-hedonix}@db:5432/${POSTGRES_DB:-hedonix}
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    ports:
+      - "127.0.0.1:${API_PORT:-8100}:8000"
+    restart: unless-stopped
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    environment:
+      DATABASE_URL: *database-url
+      HEDONIX_API_BASE_URL: http://api:8000
+      AUTH_URL: http://localhost:${WEB_PORT:-3100}
+      AUTH_SECRET: ${AUTH_SECRET:-}
+      HEDONIX_AUTH_EMAIL: ${HEDONIX_AUTH_EMAIL:-demo@hedonix.local}
+      HEDONIX_AUTH_DISPLAY_NAME: ${HEDONIX_AUTH_DISPLAY_NAME:-Demo User}
+      HEDONIX_AUTH_PASSWORD_HASH: ${HEDONIX_AUTH_PASSWORD_HASH:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      HEDONIX_LLM_BASE_URL: ${HEDONIX_LLM_BASE_URL:-}
+      HEDONIX_LLM_API_KEY: ${HEDONIX_LLM_API_KEY:-}
+      HEDONIX_LLM_REASONING_EFFORT: ${HEDONIX_LLM_REASONING_EFFORT:-}
+      HEDONIX_NLP_MODEL: ${HEDONIX_NLP_MODEL:-}
+      # Without a colon: a variable that is set but empty stays empty and is not sent.
+      HEDONIX_NLP_TEMPERATURE: ${HEDONIX_NLP_TEMPERATURE-0}
+      HEDONIX_NLP_PRESENCE_PENALTY: ${HEDONIX_NLP_PRESENCE_PENALTY-0}
+      HEDONIX_NLP_TIMEOUT_MS: ${HEDONIX_NLP_TIMEOUT_MS:-}
+      HEDONIX_NLP_RATE_LIMIT_REQUESTS: ${HEDONIX_NLP_RATE_LIMIT_REQUESTS:-}
+      HEDONIX_READINESS_LLM_ENABLED: ${HEDONIX_READINESS_LLM_ENABLED:-false}
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    ports:
+      - "127.0.0.1:${WEB_PORT:-3100}:3000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  db-data:
