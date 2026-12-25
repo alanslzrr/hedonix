@@ -2,7 +2,7 @@
 
 **Explainable house price estimates from a description in plain language.**
 
-[Project presentation](https://alansalazar.com/projects/hedonix/1)
+[**Live estimate**](https://alanslzrr.github.io/hedonix/) · [Project presentation](https://alansalazar.com/projects/hedonix/1)
 
 Hedonix comes from the need to understand why a home is worth a given price, instead of
 receiving only a number. The name refers to
@@ -36,6 +36,16 @@ The system runs locally with Docker Compose.
 **Technologies:** Python, scikit-learn, XGBoost, SHAP, FastAPI, Pydantic, TypeScript, Next.js,
 React, Tailwind CSS, Drizzle ORM, PostgreSQL, Ollama, Docker Compose, pytest, Vitest,
 GitHub Actions.
+
+## Live estimate
+
+[![Estimate of a large and new home, with the effect of each part on its price](demo/preview.png)](https://alanslzrr.github.io/hedonix/)
+
+[The page](https://alanslzrr.github.io/hedonix/) runs the price model in the browser, without
+installation. It shows the effect of each part of the home, how the price changes with a
+single field, and the similar sales that complete the omitted fields. A test compares its
+prices and SHAP values with those of the API. The description in plain language is only
+available in the application.
 
 ## Results
 
@@ -201,6 +211,7 @@ apps/web/            Next.js application and database migrations
 ml/                  training pipeline, evaluation, notebooks
 models/              trained pipeline, metadata and evaluation reports
 data/                dataset and field descriptions
+demo/                live estimate, published with GitHub Pages
 docs/                architecture, model card, decisions, exploratory analysis
 docker-compose.yml   PostgreSQL, migrations, API and web application
 ```

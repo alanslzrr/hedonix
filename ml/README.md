@@ -16,7 +16,7 @@ src/hedonix_ml/
 └── eda/             helpers used by the notebook
 evals/nlp_parser/    descriptions and results for the parser
 notebooks/           exploratory analysis
-scripts/             figures and evaluation set
+scripts/             figures, evaluation set and model of the live page
 tests/
 ```
 
@@ -28,6 +28,7 @@ uv sync --all-groups
 uv run python -m hedonix_ml.training                     # train and evaluate both models
 uv run python -m hedonix_ml.evaluation.partial_input     # error with omitted fields
 uv run python ml/scripts/build_model_figures.py        # docs/images/model
+uv run python ml/scripts/export_demo_model.py          # demo/model.json
 uv run pytest ml/tests
 ```
 

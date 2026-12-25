@@ -38,12 +38,13 @@ web application with `pnpm --dir apps/web generate:contracts`. CI fails if the c
 file is out of date.
 
 After a change in the features, the models or the dataset, train again and commit the
-files that change under `models/` and `docs/images/model/`:
+files that change under `models/`, `docs/images/model/` and `demo/`:
 
 ```bash
 uv run python -m hedonix_ml.training
 uv run python -m hedonix_ml.evaluation.partial_input
 uv run python ml/scripts/build_model_figures.py
+uv run python ml/scripts/export_demo_model.py
 ```
 
 ## Commits and branches
