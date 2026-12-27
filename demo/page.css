@@ -1,10 +1,19 @@
 .after { margin: 20px 0 0; }
-.heading { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
-.heading h2 { flex: none; margin: 0; }
-.heading select { width: 180px; min-width: 0; margin: -5px 0; }
-.heading + .note { margin-top: 4px; }
 #more .control { margin: 12px 0 0; }
 #more .control + .control { margin-top: 16px; }
+:root { --solid: #ececec; }
+:root[data-theme=dark] { --solid: #757575; }
+#house { aspect-ratio: 1 / .52; max-height: 410px; }
+.model { position: relative; margin-top: 8px; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.model:active { cursor: grabbing; }
+.model canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.model svg { position: absolute; inset: 0; width: 100%; height: 100%; font-size: 13px; }
+.model text { fill: var(--ink-2); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+.model .value { fill: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.model path { fill: none; stroke: var(--ink-2); stroke-width: 1; }
+.model circle { fill: var(--ink); stroke: var(--surface); stroke-width: 1.5; }
+.model .on text { fill: var(--ink); }
+.model .on path { stroke: var(--ink); }
 .house { display: block; width: 100%; max-width: 620px; margin: 8px auto 0; height: auto; overflow: visible; }
 .house text { fill: var(--ink); font-size: 12.5px; font-variant-numeric: tabular-nums; }
 .house .shape { stroke: var(--ink-2); stroke-width: 1.25; stroke-linejoin: round; transition: fill .2s; }
@@ -13,12 +22,13 @@
 .house [data-part] { cursor: default; }
 .house .on .shape { stroke: var(--ink); stroke-width: 2.25; }
 .house .on text { font-weight: 600; }
-.key { display: flex; justify-content: center; align-items: center; gap: 8px; margin: 12px 0 0; font-size: 13px; color: var(--ink-2); }
-.key i { width: 12px; height: 12px; background: color-mix(in oklab, var(--s1) 62%, var(--grid)); }
-.key .down { margin-left: 12px; background: color-mix(in oklab, var(--s2) 62%, var(--grid)); }
+.scale { display: flex; justify-content: center; align-items: center; gap: 8px; margin: 12px 0 0; font-size: 13px; color: var(--ink-2); }
+.scale i { width: 12px; height: 12px; background: color-mix(in oklab, var(--s1) 62%, var(--grid)); }
+.scale span { margin-left: 12px; }
+.scale .down { margin-left: 12px; background: color-mix(in oklab, var(--s2) 62%, var(--grid)); }
 .sales td, .sales th { white-space: nowrap; }
 .effects { font-size: 14px; }
-.effects > div { display: grid; grid-template-columns: 152px minmax(0, 1fr) 54px; gap: 12px; align-items: center; padding: 5px 8px; margin: 0 -8px; border-radius: 6px; }
+.effects > div { display: grid; grid-template-columns: 180px minmax(0, 1fr) 58px; gap: 12px; align-items: center; padding: 5px 8px; margin: 0 -8px; border-radius: 6px; }
 .effects > div.on { background: var(--grid); }
 .effects .track { position: relative; height: 14px; }
 .effects .track::before { content: ""; position: absolute; left: var(--zero); top: -5px; bottom: -5px; width: 1px; background: var(--muted); }
@@ -26,10 +36,18 @@
 .effects .up { left: var(--zero); background: var(--s1); }
 .effects .down { right: calc(100% - var(--zero)); background: var(--s2); }
 .effects b { text-align: right; font-weight: 500; font-variant-numeric: tabular-nums; }
-@media (max-width: 480px) {
-  .house text { font-size: 20px; }
-  .heading select { margin: 0; }
-  .effects > div { grid-template-columns: 146px minmax(0, 1fr) 48px; gap: 8px; }
+@media (max-width: 1100px) {
+  .effects > div { grid-template-columns: 146px minmax(0, 1fr) 54px; gap: 8px; }
 }
+@media (min-width: 561px) and (max-width: 900px) {
+  #more[open] #optional { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 32px; margin-top: 12px; }
+  #more #optional .control { margin: 0; }
+}
+@media (max-width: 380px) { .model svg { font-size: 12px; } }
+@media (max-width: 560px) {
+  .scale { flex-wrap: wrap; }
+  .scale #turn { flex-basis: 100%; margin: 0; text-align: center; }
+}
+@media (max-width: 480px) { .house text { font-size: 20px; } }
 @media (min-width: 413px) and (max-width: 560px) { .house text { font-size: 16px; } }
 @media (prefers-reduced-motion: reduce) { .house .shape { transition: none; } }
