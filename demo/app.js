@@ -3,7 +3,7 @@ import { drawHouse, signed } from "./house.js";
 import { describe } from "./labels.js";
 import { current, number, onLanguage, percent, t } from "./language.js";
 import { Model } from "./model.js";
-import { segmented, tiles } from "./tiles.js";
+import { ease, segmented, tiles } from "./tiles.js";
 
 const model = new Model(await (await fetch("model.json")).json());
 const $ = (id) => document.getElementById(id);
@@ -115,7 +115,7 @@ const effectRows = Object.fromEntries(Object.keys(PARTS).map((name) => {
   row.append(element("span"), track, element("b"));
   return [name, row];
 }));
-let lengths, lengthsFrame;
+let lengths, stopBars = () => {};
 
 function drawBars(effects) {
   const values = Object.values(effects), low = Math.min(0, ...values), span = Math.max(0, ...values) - low || 1;
@@ -130,21 +130,16 @@ function drawBars(effects) {
 
 /** The figures and their order change at once. The bars follow in the same time as the drawing. */
 function drawEffects(effects) {
-  const from = lengths, start = performance.now();
+  const from = lengths;
   for (const [name, row] of Object.entries(effectRows)) {
     row.firstChild.textContent = t(PARTS[name]);
     row.lastChild.textContent = signed(effects[name]);
   }
   const order = Object.keys(effects).sort((a, b) => Math.abs(effects[b]) - Math.abs(effects[a])).map((name) => effectRows[name]);
   if (order.some((row, i) => row !== $("effects").children[i])) $("effects").replaceChildren(...order);
-  cancelAnimationFrame(lengthsFrame);
-  if (!from || matchMedia("(prefers-reduced-motion: reduce)").matches) return drawBars(effects);
-  const move = (now) => {
-    const k = Math.min(1, Math.max(0, now - start) / 260), eased = 1 - (1 - k) ** 3;
-    drawBars(k < 1 ? Object.fromEntries(Object.entries(effects).map(([name, value]) => [name, from[name] + (value - from[name]) * eased])) : effects);
-    if (k < 1) lengthsFrame = requestAnimationFrame(move);
-  };
-  lengthsFrame = requestAnimationFrame(move);
+  stopBars();
+  if (!from) return drawBars(effects);
+  stopBars = ease((k) => drawBars(Object.fromEntries(Object.entries(effects).map(([name, value]) => [name, k < 1 ? from[name] + (value - from[name]) * k : value]))));
 }
 
 function drawCurve(home) {
