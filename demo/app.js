@@ -108,17 +108,43 @@ function mark(name) {
   model3d?.mark(name);
 }
 
-function drawEffects(effects) {
+const effectRows = Object.fromEntries(Object.keys(PARTS).map((name) => {
+  const row = element("div"), track = element("span", "track");
+  row.dataset.part = name;
+  track.append(element("i"));
+  row.append(element("span"), track, element("b"));
+  return [name, row];
+}));
+let lengths, lengthsFrame;
+
+function drawBars(effects) {
   const values = Object.values(effects), low = Math.min(0, ...values), span = Math.max(0, ...values) - low || 1;
+  lengths = effects;
   $("effects").style.setProperty("--zero", `${(-100 * low) / span}%`);
-  $("effects").replaceChildren(...Object.entries(effects).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).map(([name, value]) => {
-    const row = element("div"), track = element("span", "track"), bar = element("i", value < 0 ? "down" : "up");
-    row.dataset.part = name;
+  for (const [name, value] of Object.entries(effects)) {
+    const bar = effectRows[name].querySelector("i");
+    bar.className = value < 0 ? "down" : "up";
     bar.style.width = `${(100 * Math.abs(value)) / span}%`;
-    track.append(bar);
-    row.append(element("span", "", t(PARTS[name])), track, element("b", "", signed(value)));
-    return row;
-  }));
+  }
+}
+
+/** The figures and their order change at once. The bars follow in the same time as the drawing. */
+function drawEffects(effects) {
+  const from = lengths, start = performance.now();
+  for (const [name, row] of Object.entries(effectRows)) {
+    row.firstChild.textContent = t(PARTS[name]);
+    row.lastChild.textContent = signed(effects[name]);
+  }
+  const order = Object.keys(effects).sort((a, b) => Math.abs(effects[b]) - Math.abs(effects[a])).map((name) => effectRows[name]);
+  if (order.some((row, i) => row !== $("effects").children[i])) $("effects").replaceChildren(...order);
+  cancelAnimationFrame(lengthsFrame);
+  if (!from || matchMedia("(prefers-reduced-motion: reduce)").matches) return drawBars(effects);
+  const move = (now) => {
+    const k = Math.min(1, Math.max(0, now - start) / 260), eased = 1 - (1 - k) ** 3;
+    drawBars(k < 1 ? Object.fromEntries(Object.entries(effects).map(([name, value]) => [name, from[name] + (value - from[name]) * eased])) : effects);
+    if (k < 1) lengthsFrame = requestAnimationFrame(move);
+  };
+  lengthsFrame = requestAnimationFrame(move);
 }
 
 function drawCurve(home) {
