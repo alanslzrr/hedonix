@@ -24,7 +24,7 @@ export function drawHouse(host, row, effects) {
   svg.setAttribute("viewBox", "0 0 520 352");
   svg.setAttribute("class", "house");
   svg.setAttribute("role", "img");
-  svg.setAttribute("aria-label", "Drawing of the home. The effect of each part is in the list below.");
+  svg.setAttribute("aria-label", "Drawing of the home. The effect of each part is also listed below.");
 
   const part = (name) => add(svg, "g", { "data-part": name });
   const fill = (name) => ({ class: "shape", style: `fill:${tint(effects[name])}` });
@@ -54,7 +54,7 @@ export function drawHouse(host, row, effects) {
 
   const walls = part("both");
   add(walls, "rect", { x: LEFT, y: eaves, width, height: floors * floor, ...fill("both") });
-  label(walls, middle, eaves + 18, "Size with quality", "both");
+  label(walls, middle, eaves + 18, "Size × quality", "both");
 
   const quality = part("quality"), door = middle - 15;
   for (let level = 0; level < floors; level++) {
