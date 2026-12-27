@@ -1,8 +1,8 @@
-import { chart, onResize, slider } from "./chart.js";
+import { bars, chart, onResize, slider } from "./chart.js";
 import { drawHouse, percent } from "./house.js";
 import { describe } from "./labels.js";
 import { Model } from "./model.js";
-import { tiles } from "./tiles.js";
+import { segmented, tiles } from "./tiles.js";
 
 const model = new Model(await (await fetch("model.json")).json());
 const $ = (id) => document.getElementById(id);
@@ -16,8 +16,8 @@ const NEIGHBORHOODS = {
   SWISU: "South and West of the university", Sawyer: "Sawyer", SawyerW: "Sawyer West", Somerst: "Somerset", StoneBr: "Stone Brook", Timber: "Timberland", Veenker: "Veenker",
 };
 const PARTS = {
-  both: "Size with quality", size: "Size", quality: "Quality", age: "Age", location: "Location", basement: "Basement",
-  garage: "Garage", bathrooms: "Bathrooms", extras: "Fireplace, porch, pool", sale: "Type and date of sale",
+  both: "Size × quality", size: "Size", quality: "Quality", age: "Age", location: "Location", basement: "Basement",
+  garage: "Garage", bathrooms: "Bathrooms", extras: "Fireplace, porch, pool", sale: "Sale type and date",
 };
 const OPTIONAL = {
   TotalBsmtSF: ["Basement area", [[0, "No basement"], ...[500, 800, 1100, 1500, 2000].map((v) => [v, `${v.toLocaleString("en")} sq ft`])]],
@@ -37,7 +37,7 @@ const CURVES = {
   GrLivArea: { label: "Living area", unit: "Square feet", low: 600, high: 3200, step: 50 },
   OverallQual: { label: "Overall quality", unit: "Quality", low: 1, high: 10, step: 1 },
   YearBuilt: { label: "Year built", unit: "Year", low: 1900, high: 2010, step: 5 },
-  GarageCars: { label: "Cars in the garage", unit: "Cars", low: 0, high: 4, step: 1 },
+  GarageCars: { label: "Garage spaces", unit: "Spaces", low: 0, high: 4, step: 1 },
   FullBath: { label: "Full bathrooms", unit: "Bathrooms", low: 0, high: 3, step: 1 },
 };
 
@@ -46,7 +46,7 @@ $("field").append(...Object.entries(CURVES).map(([name, { label }]) => new Optio
 for (const [name, [label, options]] of Object.entries(OPTIONAL)) {
   const control = element("label", "control"), select = element("select");
   select.id = name;
-  select.append(new Option("Not stated", ""), ...options.map(([value, text]) => new Option(text, value)));
+  select.append(new Option("Not set", ""), ...options.map(([value, text]) => new Option(text, value)));
   control.append(element("span", "", label), select);
   $("optional").append(control);
 }
@@ -58,7 +58,9 @@ const changed = () => {
   requestAnimationFrame(() => { queued = false; draw(); });
 };
 const format = { GrLivArea: (v) => `${v.toLocaleString("en")} sq ft`, OverallQual: (v) => `${v} of 10`, GarageCars: (v) => v || "No garage" };
-const sliders = Object.fromEntries(Object.keys(CURVES).map((name) => [name, slider(name, changed, format[name])]));
+const edited = () => { example.set(null); changed(); };
+const sliders = Object.fromEntries(Object.keys(CURVES).map((name) => [name, slider(name, edited, format[name])]));
+const example = segmented("example", [["small", "Small, old"], ["family", "Family"], ["large", "Large, new"]], (name) => { useExample(name); changed(); });
 
 function useExample(name) {
   for (const field in EXAMPLES[name]) sliders[field] ? sliders[field].set(EXAMPLES[name][field]) : ($(field).value = EXAMPLES[name][field]);
@@ -124,7 +126,7 @@ function draw() {
     ["Difference", percent(price / model.baseline - 1)],
   ]);
   drawHouse($("house"), row, effects);
-  $("parts-note").textContent = `Starting from ${dollars(model.baseline)}, each part multiplies the price until it reaches ${dollars(price)}.`;
+  $("parts-note").textContent = `The typical home, ${dollars(model.baseline)}, is the geometric mean of the estimates for 50 homes. Multiplying it by every effect gives the price.`;
   drawEffects(effects);
   table($("features-table"), ["Feature", "Effect"], shap.toSorted((a, b) => Math.abs(b.value) - Math.abs(a.value)).slice(0, 15).map(({ feature, value }) => {
     const { label } = describe(feature), option = feature.includes("_") ? feature.slice(feature.indexOf("_") + 1) : "";
@@ -140,13 +142,13 @@ function draw() {
   table($("completed"), ["Field", "Value"], model.fields.filter(({ name }) => !(name in home)).map(({ name }) => [describe(name).label, row[name] ?? "None"]));
 }
 
-tiles($("error-tiles"), [
-  ["With the 79 fields", "5.7%"], ["With 23 fields", "6.1%"], ["With 6 fields, as here", "7.9%"], ["Mean error, 79 fields", "$12,686"],
-]);
-for (const button of document.querySelectorAll("[data-example]")) button.addEventListener("click", () => { useExample(button.dataset.example); changed(); });
-for (const id of ["Neighborhood", ...Object.keys(OPTIONAL)]) $(id).addEventListener("change", changed);
+bars($("error-bars"), [["6 fields", 7.9], ["23 fields", 6.1], ["79 fields", 5.7]].map(([label, error]) => ({
+  label, share: error / 7.9, text: `${error}%`, color: "var(--muted)",
+})));
+for (const id of ["Neighborhood", ...Object.keys(OPTIONAL)]) $(id).addEventListener("change", edited);
 $("field").addEventListener("change", () => drawCurve(stated()));
 document.addEventListener("pointerover", (event) => mark(event.target.closest?.("[data-part]")?.dataset.part));
+example.set("family");
 useExample("family");
 draw();
 onResize(draw);
