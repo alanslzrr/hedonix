@@ -47,6 +47,9 @@ single field, and the similar sales that complete the omitted fields. A test com
 prices and SHAP values with those of the API. The description in plain language is only
 available in the application.
 
+The home is drawn with [three.js](https://threejs.org), to scale from the fields of the model: the area of each
+floor and of the basement, the garage, the porch, the chimney and the type of roof.
+
 ## Results
 
 ### Price model
