@@ -2,6 +2,7 @@
 // and exact SHAP values. apps/api/tests/test_demo_page.py compares the results with the API.
 
 const NEIGHBORS = 5;
+const distances = new WeakMap();
 const FACTORIAL = [1, 1, 2, 6, 24, 120, 720];
 const given = (value) => value !== undefined && value !== null && value !== "";
 
@@ -33,15 +34,32 @@ export class Model {
     const distance = new Float64Array(this.count);
     for (const field of this.fields) {
       if (!names.includes(field.name)) continue;
-      if (field.levels) {
-        const code = field.levels.indexOf(String(stated[field.name]));
-        for (const i of all) distance[i] += field.values[i] === code ? 0 : 1;
-      } else {
-        const target = Number(stated[field.name]);
-        for (const i of all) distance[i] += field.values[i] === null ? 1 : Math.abs(field.values[i] - target) / field.scale;
-      }
+      const own = this.distances(field, stated[field.name]);
+      for (let i = 0; i < this.count; i++) distance[i] += own[i];
     }
-    return all.sort((a, b) => distance[a] - distance[b] || a - b).slice(0, NEIGHBORS);
+    // The closest homes in order, and the first one of the list when two are at the same distance.
+    const closest = [];
+    for (let i = 0; i < this.count; i++) {
+      if (closest.length === NEIGHBORS && distance[i] >= distance[closest[NEIGHBORS - 1]]) continue;
+      let at = closest.length;
+      while (at && distance[i] < distance[closest[at - 1]]) at--;
+      closest.splice(at, 0, i);
+      closest.length = Math.min(closest.length, NEIGHBORS);
+    }
+    return closest;
+  }
+
+  /** Distance of every home in one field. The last ones are kept, because a chart changes one field and repeats the others. */
+  distances(field, stated) {
+    const kept = distances.get(field);
+    if (kept?.stated === stated) return kept.own;
+    const own = new Float64Array(this.count), code = field.levels?.indexOf(String(stated)), target = Number(stated);
+    for (let i = 0; i < this.count; i++) {
+      const value = field.values[i];
+      own[i] = field.levels ? Number(value !== code) : value === null ? 1 : Math.abs(value - target) / field.scale;
+    }
+    distances.set(field, { stated, own });
+    return own;
   }
 
   /** A value for every field: the stated one, or the median or most frequent of the similar homes. */

@@ -39,7 +39,7 @@ GitHub Actions.
 
 ## Live estimate
 
-[![Estimate of a large and new home, with the effect of each part on its price](demo/preview.png)](https://alanslzrr.github.io/hedonix/)
+<a href="https://alanslzrr.github.io/hedonix/"><picture><source media="(prefers-color-scheme: dark)" srcset="demo/preview-dark.gif"><img src="demo/preview-light.gif" width="480" alt="Estimated price of a home, drawn in three dimensions, changing with its size, quality and age. Each part shows how much it raises or lowers the price."></picture></a>
 
 [The page](https://alanslzrr.github.io/hedonix/) runs the price model in the browser, without
 installation. It shows the effect of each part of the home, how the price changes with a
