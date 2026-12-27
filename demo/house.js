@@ -1,13 +1,15 @@
-// Drawing of the home. Each part takes the colour of its effect on the price.
+// Flat drawing of the home, for browsers without WebGL. Each part takes the colour of its effect on the price.
+import { percent, t } from "./language.js";
+
 const NS = "http://www.w3.org/2000/svg";
 const GROUND = 262, LEFT = 112;
 const clamp = (v, low, high) => Math.max(low, Math.min(high, v));
 
-export const percent = (v) => `${v < -0.0005 ? "−" : v > 0.0005 ? "+" : ""}${Math.abs(100 * v).toFixed(Math.abs(v) < 0.0995 ? 1 : 0)}%`;
+export const signed = (v) => `${v < -0.0005 ? "−" : v > 0.0005 ? "+" : ""}${percent(Math.abs(100 * v), Math.abs(v) < 0.0995 ? 1 : 0)}`;
 
-function tint(effect) {
+export function tint(effect, neutral = "--grid") {
   const share = Math.round(62 * Math.min(1, Math.abs(effect) / 0.2));
-  return `color-mix(in oklab, var(${effect < 0 ? "--s2" : "--s1"}) ${share}%, var(--grid))`;
+  return `color-mix(in oklab, var(${effect < 0 ? "--s2" : "--s1"}) ${share}%, var(${neutral}))`;
 }
 
 function add(parent, name, attributes, text) {
@@ -21,17 +23,17 @@ function add(parent, name, attributes, text) {
 /** row: the completed home. effects: effect on the price of each part, as a fraction. */
 export function drawHouse(host, row, effects) {
   const svg = document.createElementNS(NS, "svg");
-  svg.setAttribute("viewBox", "0 0 520 352");
+  svg.setAttribute("viewBox", "-20 0 540 352");
   svg.setAttribute("class", "house");
   svg.setAttribute("role", "img");
-  svg.setAttribute("aria-label", "Drawing of the home. The effect of each part is also listed below.");
+  svg.setAttribute("aria-label", t("Drawing of the home. The effect of each part is also listed below."));
 
   const part = (name) => add(svg, "g", { "data-part": name });
   const fill = (name) => ({ class: "shape", style: `fill:${tint(effects[name])}` });
   const label = (group, x, y, title, name, anchor = "middle") =>
-    add(group, "text", { x, y, "text-anchor": anchor }, `${title} ${percent(effects[name])}`);
+    add(group, "text", { x, y, "text-anchor": anchor }, `${t(title)} ${signed(effects[name])}`);
 
-  const width = clamp(150 + row["1stFlrSF"] / 14, 190, 250), right = LEFT + width, middle = LEFT + width / 2;
+  const width = clamp(150 + row["1stFlrSF"] / 14, 215, 250), right = LEFT + width, middle = LEFT + width / 2;
   const floors = row["2ndFlrSF"] > 0 ? 2 : 1, floor = floors === 2 ? 68 : 84;
   const eaves = GROUND - floors * floor, ridge = eaves - 58;
 
