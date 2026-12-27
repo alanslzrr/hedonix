@@ -8,31 +8,38 @@
 <meta property="og:title" content="Hedonix | Live estimate">
 <meta property="og:description" content="Estimate the price of a home in Ames, Iowa, and see how much each part of it adds or subtracts.">
 <meta property="og:image" content="https://alanslzrr.github.io/hedonix/preview.png">
+<script src="theme.js"></script>
 <link rel="icon" href="icon.svg">
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="page.css">
+<link rel="modulepreload" href="vendor/three.js">
+<script type="module" src="es.js" blocking="render"></script>
 </head>
 <body>
 <div class="wrap">
 <div class="top">
-  <a href="https://alansalazar.com">Alan Salazar</a>
-  <nav aria-label="Project">
-    <a href="https://github.com/alanslzrr/hedonix">Source code</a>
-    <a href="https://alansalazar.com/projects/hedonix/1">Case study</a>
+  <nav aria-label="Site">
+    <a href="https://alansalazar.com">Alan Salazar</a>
   </nav>
 </div>
 
 <header class="intro">
-  <h1>Hedonix: explained home prices</h1>
-  <p>Describe a home in Ames, Iowa. The model estimates its price and shows how much each part adds or subtracts.</p>
+  <div>
+    <h1>Hedonix: explained home prices</h1>
+    <p>Describe a home in Ames, Iowa. The model estimates its price and shows how much each part adds or subtracts.</p>
+  </div>
+  <nav class="links" aria-label="Project">
+    <a href="https://github.com/alanslzrr/hedonix">Source code</a>
+    <a href="https://alansalazar.com/projects/hedonix/1">Case study</a>
+  </nav>
 </header>
 
 <main>
 <section class="stage" aria-label="Price estimate">
   <div class="view">
-    <dl class="tiles lead" id="tiles" aria-live="polite"></dl>
+    <dl class="tiles lead pinned" id="tiles" aria-live="polite"></dl>
     <div id="house"></div>
-    <p class="key"><i class="up"></i>Raises the price<i class="down"></i>Lowers the price</p>
+    <p class="scale"><i class="up"></i>Raises the price<i class="down"></i>Lowers the price<span id="turn" hidden>Drag to turn it</span></p>
   </div>
   <form class="controls" id="form" onsubmit="return false">
     <fieldset><legend>Example</legend><div class="segmented" id="example"></div></fieldset>
